@@ -7,22 +7,22 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service // Marcamos esta clase como un Bean de Servicio
+@Service // Bean de Servicio
 public class PedidoService {
 
-    // Dependencia: NO la inicializamos con new, Spring la inyectará
+    // Inyeccion automatica de Springboot
     private final ProductoRepository productoRepository;
 
-    // Datos acumulados para el Resumen de Ventas (RF6)
+    // Resumen de Ventas
     private double totalVentasGlobal = 0;
     private int cantidadPedidosTotal = 0;
 
-    // INYECCIÓN POR CONSTRUCTOR (Requerimiento obligatorio del taller)
+    // INYECCION POR CONSTRUCTOR
     public PedidoService(ProductoRepository productoRepository) {
         this.productoRepository = productoRepository;
     }
 
-    // RF4. Cálculo de valores
+    // Calculo de valores
     public double calcularSubtotal(List<ItemPedido> items) {
         return items.stream().mapToDouble(ItemPedido::getSubtotal).sum();
     }
@@ -40,7 +40,7 @@ public class PedidoService {
     public double getTotalVentasGlobal() { return totalVentasGlobal; }
     public int getCantidadPedidosTotal() { return cantidadPedidosTotal; }
 
-    // Método puente para obtener el catálogo desde el repo
+    // Metodo puente para obtener el catálogo desde el repo
     public List<Producto> obtenerCatalogo() {
         return productoRepository.obtenerTodos();
     }

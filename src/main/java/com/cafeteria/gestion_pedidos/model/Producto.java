@@ -12,7 +12,7 @@ public class Producto {
         this.precio = precio;
     }
 
-    // Getters necesarios para el sistema
+    // Getters
     public String getCodigo() { return codigo; }
     public String getNombre() { return nombre; }
     public double getPrecio() { return precio; }
