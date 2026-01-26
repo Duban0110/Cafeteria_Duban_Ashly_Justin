@@ -23,21 +23,34 @@ public class InterfazConsola implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        int opcion;
+        int opcion = 0;
         do {
-            System.out.println("\n--- BIENVENIDO A CAMPUS CAFÉ ---");
-            System.out.println("1. Ver menú de productos");
-            System.out.println("2. Crear pedido");
-            System.out.println("3. Ver resumen de ventas");
-            System.out.println("4. Salir");
-            System.out.print("Seleccione una opción: ");
-            opcion = leer.nextInt();
+            try {
+                System.out.println("\n--- BIENVENIDO A CAMPUS CAFÉ ---");
+                System.out.println("1. Ver menú de productos");
+                System.out.println("2. Crear pedido");
+                System.out.println("3. Ver resumen de ventas");
+                System.out.println("4. Salir");
+                System.out.print("Seleccione una opción: ");
 
-            switch (opcion) {
-                case 1 -> mostrarMenu();
-                case 2 -> crearPedido();
-                case 3 -> mostrarResumen();
-                case 4 -> System.out.println("Saliendo del sistema...");
+                if (!leer.hasNextInt()) {
+                    System.out.println("Error: Por favor ingresa un número válido.");
+                    leer.next();
+                    continue;
+                }
+
+                opcion = leer.nextInt();
+
+                switch (opcion) {
+                    case 1 -> mostrarMenu();
+                    case 2 -> crearPedido();
+                    case 3 -> mostrarResumen();
+                    case 4 -> System.out.println("Saliendo del sistema...");
+                    default -> System.out.println("Opcion no válida.");
+                }
+            } catch (Exception e) {
+                System.out.println("Ocurrió un error inesperado. Intenta de nuevo.");
+                leer.nextLine();
             }
         } while (opcion != 4);
     }

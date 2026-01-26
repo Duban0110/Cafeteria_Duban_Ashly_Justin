@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-@Component // Esta anotación le dice a Spring: "Yo manejo esta clase"
+@Component
 public class ProductoRepository {
     private List<Producto> inventario = new ArrayList<>();
 
