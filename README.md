@@ -12,6 +12,11 @@ Este proyecto es una aplicación de consola desarrollada en Java utilizando el f
 
 ---
 
+## Video sustentación del taller
+[Click aquí](https://drive.google.com/file/d/1tp509OOr9qeCyAw7tLIlktiP93Dy-yad/view?usp=drive_link)
+
+---
+
  ## Requerimientos Técnicos Cumplidos
     El sistema fue diseñado bajo las siguientes premisas obligatorias:
     
